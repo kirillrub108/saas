@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowAI — Автоматизация бизнес-процессов с помощью ИИ</title>
+  <meta name="description" content="FlowAI анализирует ваши данные, автоматизирует рутину и даёт команде больше времени на главное.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Главная навигация">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="FlowAI — на главную">
+        <span class="diamond">◆</span>
+        <span>FlowAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Продукт</a>
+        <a href="#capabilities">Возможности</a>
+        <a href="#pricing">Цены</a>
+        <a href="#api">API</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost-nav" type="button">Войти</button>
+        <a href="#cta" class="btn btn-primary" style="padding:10px 20px;font-size:0.85rem;">Попробовать бесплатно</a>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#features">Продукт</a>
+    <a href="#capabilities">Возможности</a>
+    <a href="#pricing">Цены</a>
+    <a href="#api">API</a>
+    <a href="#" class="btn btn-primary" style="margin-top:20px;">Попробовать бесплатно</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--green" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--purple" aria-hidden="true"></div>
+    <div id="particles" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <a href="#" class="badge">
+        <span>✦</span> Новое: интеграция с GPT-4o <span>→</span>
+      </a>
+
+      <div class="typewriter-line" aria-live="polite">
+        <span>Автоматизируй →&nbsp;</span>
+        <span class="tw-word" id="typewriter-target"></span>
+        <span class="tw-cursor" aria-hidden="true"></span>
+      </div>
+
+      <h1>Автоматизируй<br>бизнес-процессы<br>с помощью <span class="text-gradient">ИИ</span></h1>
+
+      <p class="hero-sub">FlowAI анализирует ваши данные, автоматизирует рутину и даёт команде больше времени на главное</p>
+
+      <div class="hero-buttons">
+        <a href="#cta" class="btn btn-primary btn-primary-lg">Начать бесплатно</a>
+        <button class="btn btn-ghost" type="button">Смотреть демо ▶</button>
+      </div>
+
+      <p class="hero-proof">
+        <span class="stars">★★★★★</span> 4.9 · Используют 2 400+ команд
+      </p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD MOCKUP -->
+  <div class="dashboard-section reveal" id="features">
+    <div class="dashboard-wrapper">
+      <div class="dashboard-topbar">
+        <div class="topbar-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="topbar-url">app.flowai.ru/dashboard</div>
+        <div class="topbar-icons">
+          <span>⟲</span> <span>☰</span>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Card 1: Tasks -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">Задач выполнено</div>
+          <div class="dashboard-big-number" data-count="1247">0</div>
+          <div class="dashboard-sub">за этот месяц</div>
+          <div class="dashboard-badge-up">↑ 23%</div>
+          <div class="sparkline">
+            <svg width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none">
+              <polyline points="0,35 28,28 57,32 85,18 114,22 142,10 171,15 200,5"
+                fill="none" stroke="var(--color-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 2: Time saved -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">Экономия времени</div>
+          <div class="dashboard-big-number">340 <span style="font-size:1.2rem;color:var(--color-text-muted)">ч</span></div>
+          <div class="circular-progress">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+              <circle class="progress-bg" cx="50" cy="50" r="45"/>
+              <circle class="progress-bar" cx="50" cy="50" r="45" data-percent="85"/>
+            </svg>
+            <div class="progress-text">85%</div>
+          </div>
+          <div class="dashboard-sub" style="text-align:center;">в месяц</div>
+        </div>
+
+        <!-- Card 3: Active flows -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">Активные потоки</div>
+          <div class="flow-list" id="flow-list">
+            <div class="flow-item">
+              <span class="status-dot">🟢</span>
+              <span class="flow-name">Обработка заявок</span>
+              <span class="flow-status">активен</span>
+            </div>
+            <div class="flow-item">
+              <span class="status-dot">🟢</span>
+              <span class="flow-name">Email-рассылка</span>
+              <span class="flow-status">активен</span>
+            </div>
+            <div class="flow-item">
+              <span class="status-dot">🟡</span>
+              <span class="flow-name">Отчёт по продажам</span>
+              <span class="flow-status">ожидает</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Activity chart (wide) -->
+        <div class="dashboard-card dashboard-card--wide">
+          <div class="dashboard-card-title">График активности</div>
+          <div class="chart-legend">
+            <div class="chart-legend-item">
+              <span class="chart-legend-dot" style="background:var(--color-green)"></span>
+              <span>Задачи</span>
+            </div>
+            <div class="chart-legend-item">
+              <span class="chart-legend-dot" style="background:var(--color-purple)"></span>
+              <span>Экономия</span>
+            </div>
+          </div>
+          <div class="activity-chart" id="activity-chart" style="position:relative">
+            <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(34,197,94,0.2)"/>
+                  <stop offset="100%" stop-color="rgba(34,197,94,0)"/>
+                </linearGradient>
+                <linearGradient id="purpleGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(139,92,246,0.15)"/>
+                  <stop offset="100%" stop-color="rgba(139,92,246,0)"/>
+                </linearGradient>
+              </defs>
+              <!-- Grid lines -->
+              <line class="chart-grid-line" x1="0" y1="50" x2="500" y2="50"/>
+              <line class="chart-grid-line" x1="0" y1="100" x2="500" y2="100"/>
+              <line class="chart-grid-line" x1="0" y1="150" x2="500" y2="150"/>
+              <!-- Y axis labels -->
+              <text class="chart-axis-label" x="5" y="48">300</text>
+              <text class="chart-axis-label" x="5" y="98">200</text>
+              <text class="chart-axis-label" x="5" y="148">100</text>
+              <!-- X axis labels -->
+              <text class="chart-axis-label" x="42" y="195">Пн</text>
+              <text class="chart-axis-label" x="113" y="195">Вт</text>
+              <text class="chart-axis-label" x="184" y="195">Ср</text>
+              <text class="chart-axis-label" x="256" y="195">Чт</text>
+              <text class="chart-axis-label" x="327" y="195">Пт</text>
+              <text class="chart-axis-label" x="398" y="195">Сб</text>
+              <text class="chart-axis-label" x="464" y="195">Вс</text>
+              <!-- Area fills -->
+              <polygon class="chart-area--green" points="42,120 113,90 184,105 256,60 327,80 398,40 464,55 464,180 42,180" opacity="0.5"/>
+              <polygon class="chart-area--purple" points="42,140 113,125 184,130 256,100 327,110 398,75 464,90 464,180 42,180" opacity="0.4"/>
+              <!-- Lines -->
+              <polyline class="chart-line chart-line--green chart-draw" points="42,120 113,90 184,105 256,60 327,80 398,40 464,55"/>
+              <polyline class="chart-line chart-line--purple chart-draw" points="42,140 113,125 184,130 256,100 327,110 398,75 464,90"/>
+              <!-- Dots green -->
+              <circle class="chart-dot" cx="42" cy="120" r="4" fill="var(--color-green)" data-day="Пн" data-tasks="180" data-savings="120"/>
+              <circle class="chart-dot" cx="113" cy="90" r="4" fill="var(--color-green)" data-day="Вт" data-tasks="220" data-savings="150"/>
+              <circle class="chart-dot" cx="184" cy="105" r="4" fill="var(--color-green)" data-day="Ср" data-tasks="190" data-savings="140"/>
+              <circle class="chart-dot" cx="256" cy="60" r="4" fill="var(--color-green)" data-day="Чт" data-tasks="280" data-savings="200"/>
+              <circle class="chart-dot" cx="327" cy="80" r="4" fill="var(--color-green)" data-day="Пт" data-tasks="240" data-savings="180"/>
+              <circle class="chart-dot" cx="398" cy="40" r="4" fill="var(--color-green)" data-day="Сб" data-tasks="320" data-savings="250"/>
+              <circle class="chart-dot" cx="464" cy="55" r="4" fill="var(--color-green)" data-day="Вс" data-tasks="290" data-savings="220"/>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Card 5: Integrations -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-title">Интеграции</div>
+          <div class="integrations-grid">
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">🔗</span><span>Slack</span>
+            </div>
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">📧</span><span>Gmail</span>
+            </div>
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">📊</span><span>Sheets</span>
+            </div>
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">💬</span><span>Telegram</span>
+            </div>
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">🗂</span><span>Notion</span>
+            </div>
+            <div class="integration-item" tabindex="0">
+              <span class="int-icon">⚡</span><span>Zapier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES / CAPABILITIES -->
+  <section id="capabilities">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Всё что нужно для автоматизации</h2>
+        <p>Мощные инструменты для команд любого размера</p>
+      </div>
+      <div class="features-grid reveal-stagger reveal">
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">🤖</div>
+          <h3>ИИ-автоматизация</h3>
+          <p>Умные сценарии без написания кода. ИИ сам определяет логику и принимает решения.</p>
+        </div>
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">⚡</div>
+          <h3>Мгновенные триггеры</h3>
+          <p>Реакция на события в реальном времени. Запуск сценариев за миллисекунды.</p>
+        </div>
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">🔗</div>
+          <h3>100+ интеграций</h3>
+          <p>Подключайся к любым сервисам. Slack, Telegram, Gmail, CRM и другие.</p>
+        </div>
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">📊</div>
+          <h3>Аналитика в реальном времени</h3>
+          <p>Следи за метриками онлайн. Дашборды и отчёты обновляются мгновенно.</p>
+        </div>
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">🛡</div>
+          <h3>Безопасность</h3>
+          <p>Шифрование данных enterprise-уровня. SOC 2 Type II сертификация.</p>
+        </div>
+        <div class="glass-card" tabindex="0">
+          <div class="card-icon">🚀</div>
+          <h3>Масштабирование</h3>
+          <p>Растёт вместе с вашим бизнесом. От стартапа до enterprise без ограничений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section class="metrics-section">
+    <div class="container">
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-number" data-count="2400" data-suffix="+">0</div>
+          <div class="metric-label">команд используют FlowAI</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-count="12" data-suffix="M+">0</div>
+          <div class="metric-label">задач автоматизировано</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-count="99.9" data-suffix="%" data-decimal="true">0</div>
+          <div class="metric-label">uptime гарантия</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-count="340" data-suffix=" ч">0</div>
+          <div class="metric-label">экономия в месяц на команду</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Запустить автоматизацию за 3 шага</h2>
+        <p>Простой процесс — быстрый результат</p>
+      </div>
+      <div class="steps-grid reveal-stagger reveal">
+        <div class="steps-line" aria-hidden="true"></div>
+        <div class="step-item">
+          <div class="step-number">01</div>
+          <div class="step-icon">🔗</div>
+          <h3>Подключи сервисы</h3>
+          <p>Авторизуйся в нужных приложениях. Подключение занимает пару кликов.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">02</div>
+          <div class="step-icon">⚙️</div>
+          <h3>Настрой сценарий</h3>
+          <p>Выбери триггер и действия. Визуальный конструктор без кода.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">03</div>
+          <div class="step-icon">🚀</div>
+          <h3>Запусти и забудь</h3>
+          <p>Автоматизация работает 24/7. Мониторинг и уведомления включены.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Прозрачные цены</h2>
+        <p>Выберите подходящий тариф для вашей команды</p>
+      </div>
+
+      <div class="pricing-toggle reveal">
+        <span class="active" id="toggle-monthly">Ежемесячно</span>
+        <button class="toggle-switch" id="pricing-toggle" type="button" role="switch" aria-checked="false" aria-label="Переключить на ежегодную оплату"></button>
+        <span id="toggle-yearly">Ежегодно <span style="color:var(--color-green);font-size:0.8rem;">−20%</span></span>
+      </div>
+
+      <div class="pricing-grid reveal-stagger reveal">
+        <!-- Starter -->
+        <div class="pricing-card pricing-card--starter">
+          <div class="pricing-name">Стартер</div>
+          <div class="pricing-price price-animate" data-monthly="0" data-yearly="0">0 <span class="currency">₽</span></div>
+          <div class="pricing-period">/мес</div>
+          <ul class="pricing-features">
+            <li>5 активных сценариев</li>
+            <li>1 000 задач/мес</li>
+            <li>10 интеграций</li>
+            <li>Email поддержка</li>
+          </ul>
+          <button class="btn btn-ghost btn-full" type="button">Начать бесплатно</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="pricing-card pricing-card--pro">
+          <div class="pricing-popular">Популярный</div>
+          <div class="pricing-name">Профи</div>
+          <div class="pricing-price price-animate" data-monthly="2990" data-yearly="2392">2 990 <span class="currency">₽</span></div>
+          <div class="pricing-period">/мес</div>
+          <ul class="pricing-features">
+            <li>Всё из Стартера</li>
+            <li>50 сценариев</li>
+            <li>50 000 задач/мес</li>
+            <li>Все интеграции</li>
+            <li>Приоритетная поддержка</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary btn-full">Выбрать Профи</a>
+        </div>
+
+        <!-- Business -->
+        <div class="pricing-card pricing-card--business">
+          <div class="pricing-name">Бизнес</div>
+          <div class="pricing-price price-animate" data-monthly="9990" data-yearly="7992">9 990 <span class="currency">₽</span></div>
+          <div class="pricing-period">/мес</div>
+          <ul class="pricing-features">
+            <li>Безлимитные сценарии</li>
+            <li>Безлимитные задачи</li>
+            <li>API доступ</li>
+            <li>Выделенный менеджер</li>
+            <li>SLA 99.9%</li>
+          </ul>
+          <button class="btn btn-purple btn-full" type="button">Связаться с нами</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>Что говорят клиенты</h2>
+        <p>Истории успеха наших пользователей</p>
+      </div>
+
+      <div class="testimonials-slider reveal" id="testimonials">
+        <div class="testimonials-track" id="testimonials-track">
+          <div class="testimonial-card">
+            <div class="testimonial-inner">
+              <div class="testimonial-avatar">АС</div>
+              <div class="testimonial-info">Алексей Смирнов · CEO, TechStart</div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-text">«FlowAI сэкономил нашей команде 40 часов в неделю. Настройка заняла 15 минут.»</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-inner">
+              <div class="testimonial-avatar">МК</div>
+              <div class="testimonial-info">Мария Козлова · Head of Ops, Retail Pro</div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-text">«Автоматизировали весь документооборот. Ошибок стало на 90% меньше.»</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-inner">
+              <div class="testimonial-avatar">ДВ</div>
+              <div class="testimonial-info">Дмитрий Волков · CTO, FinScale</div>
+              <div class="testimonial-stars">★★★★★</div>
+              <div class="testimonial-text">«API мощный, документация отличная. Интеграция с нашей системой заняла день.»</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-controls">
+          <button class="testimonial-arrow" id="prev-testimonial" type="button" aria-label="Предыдущий отзыв">←</button>
+          <div class="testimonials-dots" id="testimonials-dots">
+            <button class="active" type="button" aria-label="Отзыв 1" data-slide="0"></button>
+            <button type="button" aria-label="Отзыв 2" data-slide="1"></button>
+            <button type="button" aria-label="Отзыв 3" data-slide="2"></button>
+          </div>
+          <button class="testimonial-arrow" id="next-testimonial" type="button" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="container" style="max-width:700px;">
+      <div class="reveal">
+        <h2>Готов автоматизировать бизнес?</h2>
+        <p class="cta-sub">Начни бесплатно — кредитная карта не нужна</p>
+        <a href="#" class="btn btn-primary btn-primary-lg">Начать бесплатно</a>
+        <p class="cta-small">Бесплатный тариф навсегда · Настройка за 15 минут · Без кода</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="api">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="diamond">◆</span>
+            <span>FlowAI</span>
+          </div>
+          <p>Платформа ИИ-автоматизации для современных команд. Экономьте время на главное.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.67-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.97-1.73 6.62-2.87 7.94-3.44 3.78-1.58 4.57-1.85 5.08-1.86.11 0 .37.03.53.14.14.1.18.23.2.33.02.1.04.31.02.49z"/></svg>
+            </a>
+            <a href="#" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Продукт</h4>
+          <a href="#">Возможности</a>
+          <a href="#">Тарифы</a>
+          <a href="#">API</a>
+          <a href="#">Changelog</a>
+        </div>
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <a href="#">О нас</a>
+          <a href="#">Блог</a>
+          <a href="#">Карьера</a>
+          <a href="#">Пресса</a>
+        </div>
+        <div class="footer-col">
+          <h4>Поддержка</h4>
+          <a href="#">Документация</a>
+          <a href="#">Статус системы</a>
+          <a href="#">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-links">
+          <span>&copy; 2025 FlowAI</span>
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Условия использования</a>
+        </div>
+        <span>Сайт разработан Kivana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/counters.js"></script>
+  <script src="/js/cursor.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/typewriter.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/pricing.js"></script>
+  <script src="/js/parallax.js"></script>
+</body>
+</html>
